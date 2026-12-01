@@ -31,7 +31,9 @@ def test_downloadable_program_connects_two_independent_nodes(tmp_path: Path) -> 
     # The CLI stores its persistent identity under the user's home directory; point both
     # variables at pytest's tmp_path (owned and removed by pytest) so the test writes nothing
     # to the real home. No cleanup code here by design.
-    env = dict(os.environ, HOME=str(tmp_path), USERPROFILE=str(tmp_path))
+    # demo/p2p_node_cli.py imports ``src.p2p``; when run as a script the repository root is
+    # not on sys.path, so the test sets it itself instead of relying on the caller's environment.
+    env = dict(os.environ, HOME=str(tmp_path), USERPROFILE=str(tmp_path), PYTHONPATH=str(ROOT))
     port = _free_port()
     address = f"127.0.0.1:{port}"
 
