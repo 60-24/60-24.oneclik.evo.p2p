@@ -25,6 +25,7 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Run P2P regression tests
         run: |
+          python -m pytest -q sessions/SES-044/test_downloadable_two_nodes.py
           python -m pytest -q sessions/SES-046/test_minikernel_handshake.py
           python -m pytest -q sessions/SES-047/test_lifecycle_protocol.py
           python -m pytest -q sessions/SES-049/test_message_delivery.py
@@ -43,6 +44,9 @@ jobs:
           python -m pytest -q sessions/SES-082/test_single_line_outbound_message.py
           python -m pytest -q sessions/SES-083/test_inbound_message_line_validation.py
           python -m pytest -q tests/test_message_integrity.py
+          python -m pytest -q tests/test_session_replay_regression.py
+          python -m pytest -q tests/test_protocol_contract_vectors.py
+          python -m pytest -q tests/test_cleanup_safety.py
       - name: Build Linux executable
         run: python -m PyInstaller --onefile --name P2P60-24Node --paths . demo/p2p_node_cli.py
       - name: Package artifact
