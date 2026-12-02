@@ -34,9 +34,10 @@ Measured on 2026-12-02 with two in-process nodes (isolated `HOME`).
 
 ## Tests
 
-`tests/test_frame_size_boundary.py` pins the behavior above (6 tests): the production limit, the overhead
-computed from the frame builder, delivery at 65440 bytes, and rejection at 65441, 65535 and 65536 bytes.
-Raising `MAX_FRAME_SIZE` by 128 on a throw-away copy makes 4 of the 6 fail. The file is **not yet registered in
+`tests/test_frame_size_boundary.py` pins the behavior above (8 tests): the production limit, the overhead
+computed from the frame builder, delivery at 65440 bytes, rejection at 65441, 65535 and 65536 bytes, and
+the same boundary for two-byte characters (the limit counts bytes, not characters).
+Raising `MAX_FRAME_SIZE` by 128 on a throw-away copy makes 5 of the 8 fail. The file is **not yet registered in
 the Linux/Windows workflows**; workflow files are owned by PR #32.
 
 ## Open for the human

@@ -95,3 +95,24 @@ def test_text_above_the_limit_is_rejected_and_not_recorded(pair, length):
     assert str(result["error"]) == "frame exceeds maximum size"
     assert isinstance(outcome, (ValueError, OSError))
     assert getattr(pair[0], "last_message", None) != "x" * length
+
+
+def test_limit_counts_bytes_not_characters_at_the_limit(pair):
+    # 32720 two-byte characters = 65440 bytes: delivered.
+    text = "é" * (MAX_ACCEPTED_TEXT // 2)
+    assert len(text.encode("utf-8")) == MAX_ACCEPTED_TEXT
+    outcome, result = _exchange(pair, text)
+    assert "error" not in result, result.get("error")
+    assert outcome == result["response"]
+    assert pair[0].last_message == text
+
+
+def test_limit_counts_bytes_not_characters_above_the_limit(pair):
+    # 32721 two-byte characters = 65442 bytes: rejected although only 32721 characters.
+    text = "é" * (MAX_ACCEPTED_TEXT // 2 + 1)
+    assert len(text.encode("utf-8")) == MAX_ACCEPTED_TEXT + 2
+    outcome, result = _exchange(pair, text)
+    assert isinstance(result.get("error"), ValueError)
+    assert str(result["error"]) == "frame exceeds maximum size"
+    assert isinstance(outcome, (ValueError, OSError))
+    assert getattr(pair[0], "last_message", None) != text
