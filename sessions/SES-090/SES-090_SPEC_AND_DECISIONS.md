@@ -102,6 +102,8 @@ message in the same buffer.
   change the handshake without need"). The new `MSG` parser is strict.
 - Compatibility: nodes built before and after this change cannot talk to each other. Release binaries from
   earlier `v*` tags are incompatible; the Android APK and desktop builds must be rebuilt together.
+- Frame size: the signed frame adds 95 bytes (seq = 1), so the largest accepted text is 65440 bytes instead of
+  65535; `MAX_FRAME_SIZE` is unchanged. See `F1_FRAME_SIZE_BOUNDARY.md`.
 - CI: GitHub Actions passed on commit `5829486` (Linux, Windows, Android build, packaged smoke tests; see
   `CI_RESULTS.md`). Still not verified: physical networks, an Android device, and the workflows that only run
   on push to `main` or on tags.
