@@ -11,9 +11,9 @@
 
 This plan verifies whether Claude Code Routines (currently described by Anthropic as scheduled tasks / Routines in research preview) can be used for a bounded, unattended, read-only project-continuity pilot.
 
-A Routine runs autonomously without interactive approval prompts. Therefore, a prompt saying “do not write” is not a security control. The pilot MUST NOT start against a repository where the connected GitHub identity or app installation can write.
+A scheduled task runs autonomously as a full cloud session. Current Anthropic documentation says Anthropic-hosted runs start in Auto mode when available; the task has no permission-mode selector. A classifier may allow or block actions, and some situations can still stop for an approval prompt. This is not a guaranteed read-only mode. Therefore, a prompt saying “do not write” and Auto mode are not security boundaries. The pilot MUST NOT start against a repository where the connected GitHub identity can write.
 
-**Hard gate:** before any Routine is run, prove that the GitHub identity available to that Routine has READ-ONLY permission on the selected pilot repository. The default `claude/` branch restriction is not equivalent to read-only: it limits branch naming, not whether the agent can create or update an allowed branch. Disabling unrestricted branch pushes protects important branch names but still permits writes to allowed branches.
+**Hard gate:** before any Routine is run, prove that the GitHub identity available to that Routine has READ-ONLY permission on the selected pilot repository. The default `claude/` branch prefix is not equivalent to read-only: scheduled tasks push changes to `claude/`-prefixed branches by default, and branch protection/rulesets control which branches can be updated. This does not make the connected GitHub identity read-only. Disabling unrestricted branch pushes protects important branch names but still permits writes to allowed branches.
 
 If the actual account/integration cannot enforce repository-level read-only access, mark the pilot **BLOCKED** and do not activate it on the project repository.
 
@@ -144,14 +144,14 @@ Never store bearer tokens, PATs, private keys, cookies or secret values in this 
 | Current `main` | VERIFIED | `9410b7457d0266bae9e7b95a5da0b669cde5710e` |
 | SES-088 branch before this plan was added | VERIFIED | `1ac98411f84006f608ab98d3affb08dd6701e39b` |
 | Branch relation at pre-plan snapshot | VERIFIED / STALE BASE | 6 commits ahead and 1 behind `main`; this plan adds one documentation commit; no rebase performed |
-| Existing SES-088 PR | OPEN / DRAFT / STALE BASE | PR #14; base SHA still `a462b8f...`; head was `652dbe7...` immediately after adding this plan; GitHub reported `mergeable: false`; not merged |
+| Existing SES-088 PR at last metadata read | OPEN / DRAFT / STALE BASE | PR #14; base SHA still `a462b8f...`; head was `652dbe7...` before the follow-up documentation correction; GitHub reported `mergeable: false`; not merged |
 | CI status on pre-plan head `1ac9841` | SUCCESS | `p2p/evidence`, run https://github.com/60-24/60-24.oneclik.evo.p2p/actions/runs/40833836824 |
 | CI status on current main `9410b74` | SUCCESS | `p2p/evidence`, run https://github.com/60-24/60-24.oneclik.evo.p2p/actions/runs/40875395937 |
-| CI status on plan commit `652dbe7` | NOT VERIFIED | GitHub returned no status for this exact commit at the time of inspection |\n| Claude account availability / plan / cost | NOT TESTED | No access to the user's Claude account UI |
+| CI status on plan commit `652dbe7` | NOT VERIFIED | GitHub returned no status for this exact commit at the time of inspection |\n| CI status on metadata-correction commit `b2302c7` | NOT VERIFIED | GitHub returned an empty status list for this exact commit |\n| Claude account availability / plan / cost | NOT TESTED | No access to the user's Claude account UI |
 | Routine configuration / permissions | NOT TESTED | No Routine created; no account settings changed |
 | T0–T10 | NOT TESTED | Test plan only; no agent execution |
 
-CI success above applies only to the exact listed commits and repository workflow status. It is not evidence that Claude Routines are configured or secure. The branch/PR metadata above is a pre-correction snapshot; the latest documentation commit changes the branch head again.
+CI success above applies only to the exact listed commits and repository workflow status. It is not evidence that Claude Routines are configured or secure. Branch and PR values above are explicitly labelled snapshots from before the follow-up correction; each documentation correction advances the working branch. Refresh the branch head, PR metadata and exact-commit CI status before any merge decision.
 
 ## 10. Decision and next action
 
