@@ -102,3 +102,23 @@ Repository truth outranks the agent's memory. Continuity should be stored in ver
 4. Record the result and evidence in this branch. Do not merge automatically.
 
 **Status: DECISION PENDING. Candidate for first constrained test identified; no agent has been activated.**
+
+
+## 8. Current documentation addendum — 2026-12-04
+
+Anthropic's current documentation now labels cloud Routines as **scheduled tasks (formerly routines)**. The feature remains in research preview. The current documentation materially clarifies the security model:
+
+- Scheduled tasks run as full cloud Claude Code sessions. On Anthropic-hosted infrastructure they start in **Auto mode when available**; there is no permission-mode selector when creating the task. Auto mode uses a classifier to allow or block actions, and some situations can still wait for approval. This is not a guaranteed read-only mode.
+- Each selected repository is cloned for each run. Claude pushes changes to `claude/`-prefixed branches by default; GitHub branch protection/rulesets govern which branches can be updated. The branch prefix is not a repository-level read-only guarantee.
+- All connected Claude.ai MCP connectors are included by default when a task is created. Remove every connector the task does not need; included connectors can read and write to external services.
+- The task's reach is determined by selected repositories, cloud environment network access/variables, and included connectors. Network restrictions must be evaluated alongside the separate GitHub proxy and connector channels.
+- Usage is drawn from the subscription allowance. Current limits and usage credits/overage must be checked in the actual account before activation.
+
+Official current references (checked 2026-12-04):
+- https://code.claude.com/docs/en/routines
+- https://code.claude.com/docs/en/cloud-environments
+- https://code.claude.com/docs/en/claude-code-on-the-web
+
+**Updated recommendation:** Claude Code scheduled tasks remain a reasonable candidate for a continuity experiment, but the original “read-only Routine” assumption is not established by the product's permission mode. Proceed only if the connected GitHub identity is technically READ-ONLY on the selected pilot repository and all other access paths are minimized. Otherwise, BLOCK activation and evaluate a different execution path.
+
+**Current account state remains unknown:** no account settings, Routine, connector, trigger, subscription or permission was inspected or changed in this session.
