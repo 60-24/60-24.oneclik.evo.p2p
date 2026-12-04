@@ -52,7 +52,8 @@ jobs:
             'tests/test_message_integrity.py',
             'tests/test_session_replay_regression.py',
             'tests/test_protocol_contract_vectors.py',
-            'tests/test_cleanup_safety.py'
+            'tests/test_cleanup_safety.py',
+            'tests/test_home_isolation.py'
           )
           $failed = @()
           foreach ($t in $tests) {
@@ -61,6 +62,14 @@ jobs:
               Write-Host "FAILED (exit $LASTEXITCODE): $t"
               $failed += $t
             }
+          }
+          # The suites above must not leave node identity keys in the real home directory
+          # (tests run with an isolated HOME/USERPROFILE; see conftest.py).
+          $leak = Join-Path $env:USERPROFILE '.p2p60-24'
+          if (Test-Path -LiteralPath $leak) {
+            Write-Host "Key files leaked into the real home directory: $leak"
+            Get-ChildItem -LiteralPath $leak | ForEach-Object { Write-Host "  $($_.Name)" }
+            $failed += 'home-leak-check'
           }
           if ($failed.Count -gt 0) {
             Write-Host "Failed test files: $($failed -join ', ')"
