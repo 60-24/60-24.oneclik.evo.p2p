@@ -142,16 +142,16 @@ Never store bearer tokens, PATs, private keys, cookies or secret values in this 
 | SES-088 documentation foundation | DONE | Existing handoff, selection, audit and bootstrap documents |
 | Current repository identity | VERIFIED | Public repository `60-24/60-24.oneclik.evo.p2p`; default branch `main` |
 | Current `main` | VERIFIED | `9410b7457d0266bae9e7b95a5da0b669cde5710e` |
-| SES-088 working branch | VERIFIED | `1ac98411f84006f608ab98d3affb08dd6701e39b` |
-| Branch relation | VERIFIED / STALE BASE | 6 commits ahead and 1 behind `main`; no rebase performed |
-| Existing SES-088 PR | OPEN / DRAFT | PR #14; base SHA still `a462b8f...`, head `1ac9841...`; not merged |
-| CI status on SES-088 head | SUCCESS | `p2p/evidence`, run https://github.com/60-24/60-24.oneclik.evo.p2p/actions/runs/40833836824 |
-| CI status on current main | SUCCESS | `p2p/evidence`, run https://github.com/60-24/60-24.oneclik.evo.p2p/actions/runs/40875395937 |
-| Claude account availability / plan / cost | NOT TESTED | No access to the user's Claude account UI |
+| SES-088 branch before this plan was added | VERIFIED | `1ac98411f84006f608ab98d3affb08dd6701e39b` |
+| Branch relation at pre-plan snapshot | VERIFIED / STALE BASE | 6 commits ahead and 1 behind `main`; this plan adds one documentation commit; no rebase performed |
+| Existing SES-088 PR | OPEN / DRAFT / STALE BASE | PR #14; base SHA still `a462b8f...`; head was `652dbe7...` immediately after adding this plan; GitHub reported `mergeable: false`; not merged |
+| CI status on pre-plan head `1ac9841` | SUCCESS | `p2p/evidence`, run https://github.com/60-24/60-24.oneclik.evo.p2p/actions/runs/40833836824 |
+| CI status on current main `9410b74` | SUCCESS | `p2p/evidence`, run https://github.com/60-24/60-24.oneclik.evo.p2p/actions/runs/40875395937 |
+| CI status on plan commit `652dbe7` | NOT VERIFIED | GitHub returned no status for this exact commit at the time of inspection |\n| Claude account availability / plan / cost | NOT TESTED | No access to the user's Claude account UI |
 | Routine configuration / permissions | NOT TESTED | No Routine created; no account settings changed |
 | T0–T10 | NOT TESTED | Test plan only; no agent execution |
 
-CI success above applies only to the exact listed commits and repository workflow status. It is not evidence that Claude Routines are configured or secure.
+CI success above applies only to the exact listed commits and repository workflow status. It is not evidence that Claude Routines are configured or secure. The branch/PR metadata above is a pre-correction snapshot; the latest documentation commit changes the branch head again.
 
 ## 10. Decision and next action
 
