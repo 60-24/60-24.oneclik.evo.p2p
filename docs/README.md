@@ -2,6 +2,7 @@
 
 Documentation is organized by authority and purpose.
 
+- `knowledge/` — lessons learned, human/AI work protocol, shared vocabulary and traceability
 - `human/` — explanations for people
 - `ai/` — AI engineering context
 - `ontology/` — concepts, entities and relations
@@ -14,4 +15,4 @@ Documentation is organized by authority and purpose.
 - `decisions/` — supporting decisions
 - `plans/` — implementation plans
 
-The repository remains the source of truth. Session notes describe process, not canonical technical state.
+Start with [Project Knowledge](knowledge/README.md). The repository remains the source of truth. Session notes describe process, not canonical technical state.
