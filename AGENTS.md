@@ -1,10 +1,10 @@
 # P2P 60-24 OneClick Evo — AI Agent Instructions
 
 ## Source of Truth
-The Git repository is the authoritative technical source of truth. If conversation memory conflicts with repository content, repository content wins.
+The Git repository is the authoritative technical source of truth. If conversation memory conflicts with repository content, repository content wins. Read docs/knowledge/README.md and docs/knowledge/WORK_PROTOCOL.md for the project knowledge and collaboration contract.
 
 ## Working Principle
-Human defines intent and approves constitutional/architectural decisions. AI analyses, proposes, implements and verifies within defined autonomy boundaries.
+Human defines intent and approves constitutional/architectural decisions. AI analyses, proposes, implements and verifies within defined autonomy boundaries. System suggests. Human decides.
 
 ## Decision Hierarchy
 1. REUSE — find an existing solution.
@@ -14,27 +14,38 @@ Human defines intent and approves constitutional/architectural decisions. AI ana
 5. REJECT / ESCALATE — stop when constraints conflict or evidence is insufficient.
 
 ## Autonomy Zones
-- GREEN: implementation, tests, documentation, refactoring and safe fixes.
+- GREEN: bounded implementation, tests, documentation and safe fixes within approved design.
 - YELLOW: API, protocol, data-model or cross-layer changes; prepare a proposal and request human approval.
-- RED: Constitution, ontology foundations, Trust model, fundamental security/governance rules; human decision required.
-- BLACK: detected contradiction, invariant violation, unsafe or unknown state; STOP and report.
+- RED: Constitution, foundational ontology, Trust model, fundamental security/governance rules; human decision required.
+- BLACK: contradiction, invariant violation, unsafe or unknown state; STOP and report.
 
 ## Required Workflow
-1. Read the relevant Constitution, ontology and architecture documents.
-2. Check autonomy zone and frozen constraints.
-3. Search for existing patterns before inventing.
-4. State a concise plan before non-trivial changes.
-5. Implement the smallest coherent change.
-6. Add/update tests.
-7. Run applicable validation.
-8. Report evidence, changed files and unresolved risks.
+1. Read this file, START_HERE.md, docs/CURRENT_STATE.md and relevant Constitution, ontology and architecture documents.
+2. Read docs/knowledge/WORK_PROTOCOL.md; check lessons and existing decisions before work.
+3. Confirm repository, branch, base SHA, task ID, owner and allowed/forbidden paths.
+4. Classify the task: REAL_GAP / FEATURE / TODO / OPINION / DUPLICATE / UNKNOWN.
+5. Check autonomy zone and state a concise plan before non-trivial changes.
+6. Implement the smallest coherent change; do not broaden scope.
+7. Add/update tests; prove RED only when a real defect exists.
+8. Run applicable validation and record exact command, environment and result.
+9. Report commit/PR, evidence, limitations, risks and next owner.
+10. Update lessons/instructions only when reusable learning is supported by evidence.
+
+## Small Contracts
+Every non-trivial task needs one observable goal, one accountable owner, source, baseline SHA, bounded scope, acceptance criteria, tests, evidence and stop conditions. Use the work-packet template in docs/knowledge/WORK_PROTOCOL.md.
 
 ## Evidence Protocol
-Every significant decision should identify: decision, source, reason, impact and verification/evidence.
+Every significant decision identifies decision, source, reason, impact and verification. CI success proves only the checks executed for the tested commit/environment. Do not equate one platform or test path with another. Do not claim PASS/GREEN without evidence.
 
 ## Do Not
 - introduce financial tokens or wallets;
 - turn Trust Infrastructure into a payment or rating system;
 - create opaque global person scores;
 - silently change constitutional or ontological assumptions;
-- store secrets in the repository.
+- store secrets in the repository;
+- treat proposals/history as approved architecture;
+- duplicate an existing test, workflow, issue or document without checking first;
+- merge, push to main, rewrite history, change protected workflows or expand permissions without explicit human authorization.
+
+## Completion
+OPEN is not DONE. A task is complete only when its acceptance criteria, verification evidence and handoff are present. If there is no real GAP, report NO GAP and stop.
