@@ -34,15 +34,15 @@ Relations must be explicit and sourceable. Folder proximity is not a semantic re
 
 Status values are scoped by entity type; do not treat every value as one interchangeable task status.
 
-**WorkItem lifecycle** (operational task statuses):
-- OPEN
-- IN PROGRESS
-- BLOCKED
-- IN REVIEW
-- VERIFIED
-- DONE
+**WorkItem lifecycle** (the single canonical operational status vocabulary):
+- **OPEN:** accepted/recorded; work has not started.
+- **IN PROGRESS:** work has started and is active.
+- **BLOCKED:** work cannot safely proceed; blocker and required decision are recorded.
+- **IN REVIEW:** implementation is submitted and awaiting review or acceptance.
+- **VERIFIED:** acceptance checks passed and verification scope/evidence are recorded.
+- **DONE:** authorized outcome accepted, required verification complete, and handoff recorded.
 
-OPEN is not DONE. IN REVIEW is not VERIFIED. DONE requires authorized acceptance, verification evidence and handoff.
+OPEN is not DONE. IN REVIEW is not VERIFIED. A commit or green CI alone does not establish DONE.
 
 **Decision / proposal lifecycle**:
 - PROPOSED
