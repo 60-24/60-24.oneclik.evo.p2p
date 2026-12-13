@@ -132,7 +132,7 @@ These are **limitations, not automatic GAPs**.
 
 Every non-trivial change follows:
 
-**INSPECT → UNDERSTAND → IDENTIFY REAL GAP → RED → MINIMAL IMPLEMENTATION → GREEN → EVIDENCE → STONE**
+**INSPECT → UNDERSTAND → IDENTIFY REAL GAP → FAIL → MINIMAL IMPLEMENTATION → PASS → EVIDENCE → STONE**
 
 No artificial RED. No feature only because a technology exists.
 
