@@ -12,7 +12,7 @@ The repository is not a production P2P network and is not the complete System Bu
 - Branch: main (this is the documented baseline; verify the active branch before work).
 - Latest closed technical session: SES-085 = STONE; SES-087 documentation/audit is in progress.
 - Current focus: preserve a small, modular Mini Node and find the next real GAP by inspection.
-- Rule: INSPECT → UNDERSTAND → REAL GAP → RED → MINIMAL CHANGE → GREEN → EVIDENCE → STONE.
+- Rule: INSPECT → UNDERSTAND → REAL GAP → FAIL → MINIMAL CHANGE → PASS → EVIDENCE → STONE.
 
 ## Read in this order
 1. [README](README.md) — current runtime and use.
