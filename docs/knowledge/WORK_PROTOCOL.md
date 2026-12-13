@@ -56,7 +56,17 @@ Never merge, push to main, rewrite history, change protected workflows or expand
 One task = one owner. Specialists provide independent reviews or separate deliverables. Parallel work only on disjoint files/contracts or with explicit coordination. Share one packet, vocabulary and evidence format. Unresolved conflicts go to the human. Agent output is a proposal until checked against repository state.
 
 ## Reporting
-Report status OPEN / IN_REVIEW / VERIFIED / BLOCKED / DONE; changed paths and commit/PR; exact tests/commands and environment; CI run and tested SHA; missing evidence; risks and next owner. OPEN is not DONE. Local test is not CI. CI is not physical-device proof.
+Use these work statuses consistently in packets, Issues and handoffs:
+- **OPEN:** accepted/recorded; work has not started.
+- **IN PROGRESS:** work has started and is active.
+- **BLOCKED:** work cannot safely proceed; blocker and required decision are recorded.
+- **IN REVIEW:** implementation is submitted and awaiting review or acceptance.
+- **VERIFIED:** acceptance checks passed and verification scope/evidence is recorded.
+- **DONE:** authorized outcome accepted, required verification complete, and handoff recorded.
+
+OPEN is not DONE. IN REVIEW is not VERIFIED. A commit or green CI alone does not establish DONE.
+
+Report changed paths and commit/PR; exact tests/commands and environment; CI run and tested SHA; missing evidence; risks and next owner. Local test is not CI. CI is not physical-device proof.
 
 ## Knowledge update
 Update LESSONS_LEARNED.md only after evidence review. Improve the smallest authoritative instruction/test/index that prevents recurrence.
