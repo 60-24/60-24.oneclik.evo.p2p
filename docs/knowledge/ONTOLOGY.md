@@ -31,11 +31,27 @@ Project HAS_GOAL Goal; Goal REQUIRES Requirement; Requirement PROTECTED_BY Invar
 Relations must be explicit and sourceable. Folder proximity is not a semantic relation.
 
 ## Status vocabulary
-PROPOSED, APPROVED, OPEN, IN_PROGRESS, IN_REVIEW, VERIFIED, BLOCKED, REJECTED, DEFERRED, SUPERSEDED, DONE.
-- APPROVED requires the proper authority.
-- VERIFIED requires evidence against acceptance criteria.
-- DONE requires verification and handoff.
-- Unknown values are UNKNOWN, never inferred.
+
+Status values are scoped by entity type; do not treat every value as one interchangeable task status.
+
+**WorkItem lifecycle** (operational task statuses):
+- OPEN
+- IN PROGRESS
+- BLOCKED
+- IN REVIEW
+- VERIFIED
+- DONE
+
+OPEN is not DONE. IN REVIEW is not VERIFIED. DONE requires authorized acceptance, verification evidence and handoff.
+
+**Decision / proposal lifecycle**:
+- PROPOSED
+- APPROVED
+- REJECTED
+- DEFERRED
+- SUPERSEDED
+
+APPROVED requires the proper human authority. UNKNOWN means the state is not established and must never be inferred. VERIFIED describes evidence quality, not approval authority; DONE describes completion of a WorkItem, not approval of a Decision.
 
 ## Machine-readable record
 ~~~yaml
