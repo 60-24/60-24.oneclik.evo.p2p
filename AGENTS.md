@@ -32,6 +32,24 @@ Human defines intent and approves constitutional/architectural decisions. AI ana
 ## Evidence Protocol
 Every significant decision should identify: decision, source, reason, impact and verification/evidence.
 
+## Persistent Work Record (Required)
+
+GitHub is the project's durable source of truth. Do not rely on local working files or chat history as the only record.
+
+For every significant action, record the actor/provenance, date/session, starting branch and commit, objective, inspected files/PRs/issues/workflows, exact changes or read-only actions, test commands and environment, results/evidence, artifacts and hashes/URLs, limitations, decisions/approvals, and next step.
+
+Record assistant-created prototypes even when they are only demos or mock-ups. State clearly whether source/package was committed, where it is stored, what was tested, what failed, and what remains unknown. A screenshot or chat recollection is not proof of working implementation.
+
+Before creating a new prototype or repeating an experiment, inspect the work register, session records, repository history, branches, PRs and Actions artifacts. Prefer REUSE → INTEGRATE → IMPROVE; INVENT only after confirming a real GAP.
+
+Use explicit evidence labels: VERIFIED IN REPOSITORY, REPORTED IN PRIOR SESSION, USER CONFIRMED, and UNKNOWN / NOT RECOVERED. Never upgrade a reported result to verified without re-running or inspecting its primary evidence.
+
+Durable record locations:
+- `sessions/SES-*/` for session-specific work, tests, checkpoints and closeouts;
+- `docs/history/ASSISTANT_CREATED_PROTOTYPES_AND_WORK_LOG.md` for prototype provenance and cross-session work traceability.
+
+Do not store secrets, private keys, API tokens or private conversation content in GitHub.
+
 ## Do Not
 - introduce financial tokens or wallets;
 - turn Trust Infrastructure into a payment or rating system;
