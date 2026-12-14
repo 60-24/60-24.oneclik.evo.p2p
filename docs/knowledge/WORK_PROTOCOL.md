@@ -45,7 +45,9 @@ INSPECT → UNDERSTAND → GAP → FAIL → IMPLEMENT → PASS → EVIDENCE → 
 FAIL must occur for the intended defect; never manufacture a failure. GREEN / YELLOW / RED / BLACK refer only to autonomy zones. If no real GAP exists, stop. For documentation-only work, validate claims, links, authority labels and consistency instead of inventing a code test.
 
 ## Autonomy and boundaries
-These autonomy-zone definitions are governed by `P2P_60-24_ENGINEERING_CONSTITUTION_v1.0.md`. They are P2P-specific and are not inherited from System Builder.\n\n- GREEN: bounded tests, documentation, non-contract refactors and safe fixes within approved design.
+These autonomy-zone definitions are governed by `P2P_60-24_ENGINEERING_CONSTITUTION_v1.0.md`. They are P2P-specific and are not inherited from System Builder.
+
+- GREEN: bounded tests, documentation, non-contract refactors and safe fixes within approved design.
 - YELLOW: API, protocol, data model, cross-layer contract, dependencies or externally visible behavior — proposal and human approval before implementation.
 - RED: Constitution, foundational ontology, Trust model, fundamental security/governance and project direction — human decision required.
 - BLACK: contradiction, invariant violation, unsafe/unknown state or insufficient authority — STOP.
