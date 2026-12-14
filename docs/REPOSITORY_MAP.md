@@ -45,6 +45,7 @@ This page is the orientation map for people and AI agents.
 | `docs/PROJECT_OVERVIEW_FOR_HUMANS.md` | human-readable project history |
 | `docs/FUTURE_ARCHITECTURE_REFERENCE.md` | future/reference concepts; not automatic implementation requirements |
 | `docs/history/` | historical summaries/audits |
+| `docs/history/ASSISTANT_CREATED_PROTOTYPES_AND_WORK_LOG.md` | provenance, status, tests, failures and recovery tasks for assistant-created prototypes and significant cross-session work |
 
 ## Sessions
 
