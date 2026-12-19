@@ -161,3 +161,104 @@ Never infer a test result from a code review. Never use a local-only artifact as
 | Current TCP/Ed25519 runtime | Repository README/current-state docs | Directly fetched; code and live CI still require targeted reinspection | Present in repository |
 
 **Rule:** unknown means unknown. Preserve it as an open item rather than filling the gap with a plausible story.
+
+
+## 9. Knowledge acquisition across AI models — 2026-12-19
+
+**Status:** PROCESS PROPOSED / DOCUMENTATION-ONLY RECORD  
+**Initiated by:** user direction in ChatGPT session, 2026-12-19  
+**Purpose:** preserve external and cross-model knowledge for later review, interpretation, synthesis and evidence-based project decisions.
+
+The user is gathering knowledge and information from multiple LLM systems. ChatGPT is tasked with analysing material made available to it, preserving provenance and recording useful results in GitHub for later reinspection and understanding.
+
+### Scope and access boundary
+
+- Potential sources include ChatGPT, Claude, Gemini, Copilot and other LLMs, plus documents, code, experiments, research and human observations.
+- ChatGPT cannot directly inspect private sessions or private memory belonging to other LLM providers. Such material must be supplied or made accessible by the user.
+- Publicly accessible research may be independently searched and checked when relevant.
+- No claim is made that every LLM or source has already been searched.
+- This record does not authorize access to private accounts, credentials or conversations.
+
+### Required treatment of each incoming knowledge item
+
+Preserve, where available:
+
+1. Stable record ID and title.
+2. Source provider/model, author or speaker.
+3. Original date and date received.
+4. Original file, URL, conversation/export or artifact reference.
+5. Exact context and problem the source addresses.
+6. Source content or a faithful extract, subject to privacy, copyright and security constraints.
+7. Concepts, definitions, assumptions and proposed mechanisms.
+8. Claims and their evidence, including test conditions and limitations.
+9. Relations to existing P2P / System Builder concepts and documents.
+10. Conflicts, duplicates, alternative interpretations and unresolved questions.
+11. Analysis outcome and a traceable reason for any classification.
+12. Follow-up needed to verify, reproduce or decide.
+
+Do not silently rewrite the source into the project's terminology. Preserve original terms first; add normalized terminology separately.
+
+### Knowledge status labels
+
+Use explicit labels and do not collapse them:
+
+- **SOURCE-RECORDED** — faithfully captured from an identifiable source; not necessarily true.
+- **MODEL-CLAIM** — an assertion made by an LLM or author.
+- **RESEARCH-SUPPORTED** — supported by identifiable external research; cite the source and date.
+- **REPRODUCED** — independently reproduced under recorded conditions.
+- **REPOSITORY-VERIFIED** — confirmed in a specified repository revision or artifact.
+- **USER-CONFIRMED** — explicitly confirmed by the user.
+- **PROJECT-DECISION** — formally accepted by the authorized human decision-maker; record authority and date.
+- **HYPOTHESIS / INFERENCE** — analysis or interpretation, not a source fact.
+- **CONFLICTED** — materially inconsistent sources or evidence.
+- **OPEN / UNKNOWN** — not yet established.
+
+An LLM's confidence, fluency, consensus with another model, or repeated assertion is not verification. Agreement between models may identify a useful research lead, but does not independently prove a claim.
+
+### Analysis procedure
+
+For each material source:
+
+1. **CAPTURE** — preserve source identity, date and context.
+2. **EXTRACT** — separate claims, concepts, assumptions, evidence and proposals.
+3. **CLASSIFY** — apply the status labels above.
+4. **COMPARE** — compare with existing source documents, ontology, decisions, code, tests and other model outputs.
+5. **GAP / CONFLICT** — identify missing evidence, contradictions, duplication and ambiguity.
+6. **VERIFY** — search authoritative sources or reproduce a claim where practical.
+7. **INTERPRET** — explain implications and alternative readings without altering the source.
+8. **INDEX** — add cross-references so the material can be found and reconsidered.
+9. **SYNTHESIZE** — update project-wide understanding only when supported; preserve links to source records.
+10. **REVISIT** — keep unresolved items available for future review when new evidence appears.
+
+### Two-track integration
+
+This knowledge process supports the user's two parallel work tracks:
+
+- **TOR A — documentation and understanding:** source archive, ontology, knowledge index, decisions, contradictions, lessons and periodic syntheses.
+- **TOR B — P2P and System Builder demos:** use documented knowledge to shape bounded experiments; return observed results, test evidence and failures to the knowledge record.
+
+Demo outcomes must not be retroactively presented as proof of broad architectural claims. Each result applies only to its tested revision, environment and scope.
+
+### Authority and safety
+
+- Existing project authority hierarchy and human approval boundaries remain unchanged.
+- Constitution, Statute and Manifest are existing foundational documents; this process does not recreate or supersede them.
+- No AI-generated synthesis can approve constitutional, ontological, Trust or governance changes.
+- P2P and System Builder remain separate repositories and systems; cross-references are allowed, forced integration is not.
+- Do not commit secrets, private keys, API tokens, personal private conversations or material the user is not entitled to share.
+- Respect copyright: store concise extracts and metadata where full source redistribution is not permitted; link to the original.
+- Keep source records immutable where practical. Corrections and reinterpretations should be additive and dated, with a clear link to the earlier record.
+
+### Periodic review
+
+No fixed cadence is approved by this entry. Review should occur at meaningful milestones or when a sufficient body of new material has accumulated. Each synthesis must identify its source set, cut-off date, unresolved conflicts and what changed since the previous synthesis.
+
+### Initial status
+
+- **USER-CONFIRMED:** user intends to gather knowledge across multiple LLMs and wants ChatGPT to analyse and preserve it for later reinspection and interpretation.
+- **REPOSITORY-VERIFIED:** existing P2P `AGENTS.md` requires durable provenance/evidence records; the existing work register is the established location for cross-session traceability.
+- **OPEN:** define a stable source-record location and index after inspecting existing documentation conventions; do not create duplicate registers.
+- **OPEN:** establish the corresponding knowledge-record convention in the separate System Builder repository.
+- **OPEN:** collect and classify the next batch of source material. No external LLM source has been newly imported or verified by this entry.
+
+**Change boundary:** documentation only. No runtime, protocol, ontology, Trust model, workflow or canonical project decision is changed.
