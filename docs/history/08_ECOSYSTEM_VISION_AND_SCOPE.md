@@ -13,7 +13,8 @@ Wartość systemu nie wynika z globalnego rankingu użytkowników ani z tokena. 
 - **OneClick** oznacza minimalizację drogi od intencji człowieka do użytecznego działania w sieci. Nie oznacza pominięcia uwierzytelnienia, zgody, kontroli człowieka ani zasad zaufania.
 - **Evo** oznacza kontrolowaną ewolucję: możliwości mogą być rozszerzane modułami wtedy, gdy są potrzebne, bez rozbudowywania podstawowego rdzenia.
 - Użytkownik ma otrzymać możliwie prostego klienta. Docelowo klient i serwer/węzeł mogą działać na jednym urządzeniu.
-- Pierwszy cel użytkowy to łatwe uruchomienie węzła i pierwsze połączenie z innym węzłem. To cel produktu, nie twierdzenie, że cały przepływ jest już gotowy.
+- System ma być możliwie wieloplatformowy i działać w środowiskach użytkownika końcowego.
+- Pierwszy cel użytkowy to łatwe uruchomienie węzła i pierwsze połączenie z innym węzłem. Docelowo komunikacja obejmuje także wiadomości/czat wewnątrz utworzonej sieci. To cele produktu, nie twierdzenie, że cały przepływ jest już gotowy.
 
 ## 3. Warstwy ekosystemu
 
@@ -35,6 +36,7 @@ Aktualny kierunek wyklucza:
 - blockchain jako podstawę systemu;
 - tokeny, mining, giełdę i wymianę tokenów;
 - system płatniczy, operatora płatności lub rolę regulowanego operatora/KNF;
+- obowiązkowy centralny serwer lub centralny punkt sterowania;
 - centralny serwer treści;
 - reklamowy model monetyzacji i monopolistyczną centralizację;
 - obowiązek pracy węzła 24/7;
@@ -63,14 +65,7 @@ To kierunek docelowy. Nie należy go przedstawiać jako funkcji już zaimplement
 
 P2P i System Builder mogą dzielić sposób myślenia o systemach: nie istnieje jeden poziom, który zawsze jest „najważniejszy”. Zachowanie całości powstaje ze współdziałania poziomów — człowieka, relacji, grupy, modułu, węzła, sieci i środowiska.
 
-Analiza powinna obejmować:
-- poziom lokalny i całość;
-- sprzężenia zwrotne;
-- kontekst i czas;
-- adaptację;
-- skutki uboczne;
-- dowody, a nie intuicyjne założenia;
-- minimalną interwencję, która rozwiązuje konkretny problem.
+Analiza powinna obejmować poziom lokalny i całość, sprzężenia zwrotne, kontekst i czas, adaptację, skutki uboczne, dowody oraz minimalną interwencję, która rozwiązuje konkretny problem.
 
 To wspólna metoda pracy, nie zależność architektoniczna między P2P i Builderem. W repozytorium istnieje również odrębny PR #42 z zasadami myślenia systemowego; ta rekonstrukcja nie zastępuje jego przeglądu.
 
