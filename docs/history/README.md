@@ -10,16 +10,17 @@ To dokumentacja opisowa. **Nie zastępuje Konstytucji, Statutu, Manifestu, ADR a
 ## Czytaj w tej kolejności
 
 1. [Audyt archiwum i metoda](00_ARCHIVE_AUDIT_AND_METHOD.md)
-2. [Genealogia projektu 2023–2026](01_PROJECT_GENEALOGY_2023-2026.md)
-3. [Rekonstrukcja ontologii](02_ONTOLOGY_RECONSTRUCTION.md)
-4. [Ewolucja architektury](03_ARCHITECTURE_EVOLUTION.md)
-5. [Granica P2P — System Builder](04_P2P_AND_SYSTEM_BUILDER_BOUNDARY.md)
-6. [Audyt dokumentów założycielskich](05_FOUNDATIONAL_DOCUMENTS_AUDIT.md)
-7. [Decyzje i kwestie otwarte](06_DECISIONS_AND_OPEN_QUESTIONS.md)
-8. [Mapa tematów i źródeł](07_TOPIC_MAP.md)
-9. [Wizja ekosystemu i granice produktu](08_ECOSYSTEM_VISION_AND_SCOPE.md)
-10. [Słownik warstw koncepcyjnych](09_CONCEPTUAL_LAYERS_GLOSSARY.md)
-11. [Pochodzenie archiwum i sumy kontrolne](ARCHIVE_PROVENANCE.md)
+2. [Pierwsze zasady i geneza](10_FIRST_PRINCIPLES_AND_ORIGIN.md)
+3. [Genealogia projektu 2023–2026](01_PROJECT_GENEALOGY_2023-2026.md)
+4. [Rekonstrukcja ontologii](02_ONTOLOGY_RECONSTRUCTION.md)
+5. [Ewolucja architektury](03_ARCHITECTURE_EVOLUTION.md)
+6. [Granica P2P — System Builder](04_P2P_AND_SYSTEM_BUILDER_BOUNDARY.md)
+7. [Audyt dokumentów założycielskich](05_FOUNDATIONAL_DOCUMENTS_AUDIT.md)
+8. [Decyzje i kwestie otwarte](06_DECISIONS_AND_OPEN_QUESTIONS.md)
+9. [Mapa tematów i źródeł](07_TOPIC_MAP.md)
+10. [Wizja ekosystemu i granice produktu](08_ECOSYSTEM_VISION_AND_SCOPE.md)
+11. [Słownik warstw koncepcyjnych](09_CONCEPTUAL_LAYERS_GLOSSARY.md)
+12. [Pochodzenie archiwum i sumy kontrolne](ARCHIVE_PROVENANCE.md)
 
 ## Powiązane dokumenty repozytorium
 
