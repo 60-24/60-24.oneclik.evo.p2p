@@ -17,6 +17,8 @@ To dokumentacja opisowa. **Nie zastępuje Konstytucji, Statutu, Manifestu, ADR a
 6. [Audyt dokumentów założycielskich](05_FOUNDATIONAL_DOCUMENTS_AUDIT.md)
 7. [Decyzje i kwestie otwarte](06_DECISIONS_AND_OPEN_QUESTIONS.md)
 8. [Mapa tematów i źródeł](07_TOPIC_MAP.md)
+9. [Wizja ekosystemu i granice produktu](08_ECOSYSTEM_VISION_AND_SCOPE.md)
+10. [Pochodzenie archiwum i sumy kontrolne](ARCHIVE_PROVENANCE.md)
 
 ## Powiązane dokumenty repozytorium
 
