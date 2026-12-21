@@ -11,7 +11,7 @@ W rozmowach projektowych wielokrotnie pojawiają się Konstytucja, Statut/Kodeks
 - dokument zatwierdzony przez człowieka;
 - dokument kanoniczny w repozytorium.
 
-To różne statusy.
+**Założenie pracy:** warstwa założycielska — Konstytucja, Statut i Manifest — została już opracowana. Ten audyt nie proponuje tworzenia jej od nowa. Ma odzyskać pochodzenie, lokalizację, wersje i status konkretnych artefaktów. Brak pliku w selekcyjnym eksporcie nie jest dowodem braku dokumentu.
 
 ## 2. Konstytucja projektu
 
@@ -37,7 +37,7 @@ Nie kopiuję ani nie aktualizuję Konstytucji do repozytorium w ramach tej rekon
 
 W rozmowie z 08.12.2024 (6755b7a2-7580-8008-9bd0-6bde958b5565) występuje „Statut DAO Głównego” w ramach wczesnego modelu zarządzania lokalnymi grupami. W rozmowach z kwietnia 2026 pojawia się rozróżnienie „Kodeks systemu” jako reguły zachowania node'a i „Manifest” jako odpowiedź, dlaczego system istnieje.
 
-W selekcyjnym archiwum Biblioteki nie zidentyfikowano odrębnego pliku zatytułowanego jako aktualny, zatwierdzony Statut/Kodeks projektu. To nie jest dowód nieistnienia dokumentu poza tym archiwum.
+W 105 rekordach metadanych Biblioteki nie zidentyfikowano odrębnego pliku zatytułowanego jako aktualny, zatwierdzony Statut/Kodeks projektu. To nie jest dowód nieistnienia dokumentu poza tym archiwum.
 
 ## 4. Manifest
 
@@ -56,7 +56,7 @@ W repozytorium P2P znajduje się P2P_60-24_ENGINEERING_CONSTITUTION_v1.0.md. Nie
 ## 6. Rozbieżności wymagające decyzji człowieka
 
 1. Który plik/wersja jest aktualną Konstytucją projektu: nazwa v0.3.3 czy wewnętrzny v0.2.5?
-2. Czy istnieją późniejsze, zatwierdzone wersje Statutu/Kodeksu i Manifestu poza selekcyjnym archiwum?
+2. Gdzie znajdują się zatwierdzone wersje Statutu/Kodeksu i Manifestu poza selekcyjnym archiwum?
 3. Czy dokumenty założycielskie mają zostać skopiowane do repozytorium P2P, a jeśli tak — w jakich ścieżkach i z jakim statusem?
 4. Które fragmenty wczesnego DAO, RealBond-weksla, HPC/OFI, pożyczek i reputacji zostały później odrzucone lub ograniczone?
 
