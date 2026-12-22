@@ -13,5 +13,9 @@ Documentation is organized by authority and purpose.
 - `graph-engineering/` — graph-based engineering model
 - `decisions/` — supporting decisions
 - `plans/` — implementation plans
+- `scenario/` — non-canonical working drafts of the intended ecosystem and its historical evolution
+- `prototypes/` — evidence-based baseline and next-gap records for demonstrators
+
+The scenario draft and prototype records are not canonical architecture or ontology. They preserve the distinction between historical concepts, proposals, approved decisions and verified implementation.
 
 The repository remains the source of truth. Session notes describe process, not canonical technical state.
