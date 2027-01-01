@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interaktywna, źródłowo oznaczona mapa ewolucji projektu P2P 60-24 OneClick Evo.">
+<title>P2P 60-24 OneClick Evo — mapa ewolucji v0.1</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f7;--panel:#fff;--ink:#17232b;--muted:#60717d;--line:#d6dfe4;--accent:#176b70;--accent2:#dcefee;--soft:#eef2f4;--warn:#946516;--warnbg:#f7f0df;--ok:#246b49;--okbg:#e7f2eb;--open:#345d8a;--openbg:#eaf0f8;--shadow:0 6px 24px rgba(20,40,50,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#10171c;--panel:#172229;--ink:#e6edf0;--muted:#9aabb5;--line:#2b3b44;--accent:#74c9c4;--accent2:#1d393a;--soft:#1d2a31;--warn:#e3bd6d;--warnbg:#3a301d;--ok:#8bd0a7;--okbg:#193427;--open:#a7c8f2;--openbg:#1b2c40;--shadow:0 6px 24px rgba(0,0,0,.18)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 56px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:750}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.03em}
+.lede{max-width:720px;color:var(--muted);margin:0}
+.version{border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;color:var(--muted);white-space:nowrap;background:var(--panel)}
+.notice{border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--panel);border-radius:10px;padding:12px 15px;margin:18px 0;color:var(--muted)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+.tabs button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:9px 13px;font:inherit;cursor:pointer}
+.tabs button[aria-selected=true],.btn.primary{background:var(--accent2);border-color:var(--accent);color:var(--accent);font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}
+.card h2{font-size:17px;margin:0 0 10px}.card h3{font-size:14px;margin:0 0 8px}
+.muted{color:var(--muted)}.small{font-size:12px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:750}
+.badge.ok{color:var(--ok);background:var(--okbg);border-color:transparent}.badge.open{color:var(--open);background:var(--openbg);border-color:transparent}.badge.warn{color:var(--warn);background:var(--warnbg);border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.kpi{background:var(--soft);border-radius:10px;padding:11px}.kpi strong{display:block;font-size:23px;line-height:1.2}.kpi span{font-size:11px;color:var(--muted)}
+.timeline{display:grid;gap:10px}
+.timeline details{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:0 13px}
+.timeline summary{cursor:pointer;list-style:none;padding:13px 0;display:grid;grid-template-columns:104px 1fr auto;gap:12px;align-items:center}
+.timeline summary::-webkit-details-marker{display:none}.timeline summary:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);grid-column:1;grid-row:1;justify-self:start}
+.timeline .date{padding-left:17px;font:12px ui-monospace,monospace;color:var(--muted)}
+.timeline .event{font-weight:700}.timeline .detail{padding:0 0 13px 121px;color:var(--muted);font-size:13px}
+.graph-wrap{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px}
+#networkSvg{width:100%;height:auto;display:block;min-height:250px}
+.edge{stroke:var(--accent);stroke-width:2.2;opacity:.65}
+.node{cursor:pointer}.node circle{fill:var(--panel);stroke:var(--accent);stroke-width:2.4}.node text{fill:var(--ink);font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:middle;pointer-events:none}.node.selected circle{fill:var(--accent2);stroke-width:4}.node:focus{outline:none}.node:focus circle{stroke-width:5}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.metric{background:var(--soft);border-radius:9px;padding:9px}.metric b{display:block;font-size:19px}.metric span{font-size:11px;color:var(--muted)}
+.status-list{display:grid;gap:10px}.status-row{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:10px 0}.status-row:last-child{border:0}.status-row b{display:block}.status-row .right{text-align:right;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;color:var(--muted);font-size:11px}
+@media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}.kpis,.metrics{grid-template-columns:repeat(2,1fr)}.timeline summary{grid-template-columns:1fr auto;gap:5px}.timeline .date{grid-column:1;grid-row:1}.timeline .event{grid-column:1;grid-row:2}.timeline .badge{grid-column:2;grid-row:1/3}.timeline .detail{padding-left:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div>
+  <div class="eyebrow">P2P 60-24 OneClick Evo · mapa projektu</div>
+  <h1>Od fundamentów do ewolucji sieci</h1>
+  <p class="lede">Jedno miejsce do śledzenia genezy, aktualnego stanu kodu, otwartych decyzji i ilustracyjnego wzrostu topologii. Rozróżnia źródła, propozycje, implementację i dowody.</p>
+ </div>
+ <div class="version">Wersja wizualizacji 0.1 · 2027-01-01</div>
+</header>
+
+<div class="notice"><b>Ważne:</b> to nowa, odbudowana baza wizualizacji. Pierwotnego pliku z symulacją wzrostu sieci nie udało się jednoznacznie odzyskać. Starsze demonstratory HTML nie są automatycznie uznane za ten sam artefakt. Ta strona nie łączy się z prawdziwą siecią i nie jest dokumentem kanonicznej architektury.</div>
+
+<nav class="tabs" aria-label="Sekcje mapy">
+ <button data-panel="timeline" aria-selected="true">Oś ewolucji</button>
+ <button data-panel="network" aria-selected="false">Wzrost topologii</button>
+ <button data-panel="systems" aria-selected="false">Stan systemów</button>
+ <button data-panel="sources" aria-selected="false">Źródła i decyzje</button>
+</nav>
+
+<section id="timeline" class="panel active">
+ <div class="card">
+  <h2>Genealogia projektu</h2>
+  <p class="muted small">Daty i etykiety rozróżniają materiał historyczny od obecnego stanu repozytoriów. Otwórz punkt, aby zobaczyć jego znaczenie i ograniczenia.</p>
+  <div class="timeline">
+   <details open>
+    <summary><span class="date">2026-03</span><span class="event">Pierwotna wizja wielowarstwowego organizmu P2P</span><span class="badge">HISTORIA</span></summary>
+    <div class="detail">Wczesny materiał opisywał rozbudowaną architekturę, warstwy społeczne, pamięć, reputację, domeny i moduły. To genealogia pomysłów, nie potwierdzenie ich implementacji. Nie należy przenosić dawnych modułów do minimalnego rdzenia automatycznie.</div>
+   </details>
+   <details>
+    <summary><span class="date">2026-05</span><span class="event">Wczesny szkic ontologii i ekonomii</span><span class="badge">HISTORIA</span></summary>
+    <div class="detail">Odnaleziono starszy plik TTL z pojęciami m.in. HappyCoin, LocalEconomy i TrustScore. Jest źródłem historycznym. Nie stanowi aktualnej ontologii ani zgody na ekonomię tokenową.</div>
+   </details>
+   <details>
+    <summary><span class="date">2026-07-12</span><span class="event">CONSTITUTION v0.4.0 — podsumowanie zgłoszone jako Approved</span><span class="badge warn">ŹRÓDŁO BRAKUJE</span></summary>
+    <div class="detail">Użytkownik wskazał pełny plik P2P_60-24_CONSTITUTION.md oraz podsumowanie obejmujące Hard Rule, pięć prymitywów OmniKernel, RealBond, AAOS, lifecycle, kategorie 1–5 i otwarte AI-12/D-1. Pełnego pliku v0.4.0 nie odzyskano. Załącznik z 30.12 zawiera starszą treść v0.2.5 z historią do v0.3.3 — nie jest zamiennikiem.</div>
+   </details>
+   <details>
+    <summary><span class="date">2026-08—09</span><span class="event">Dashboardy, Node Observatory i demonstratory</span><span class="badge">PROTOTYPY</span></summary>
+    <div class="detail">W Bibliotece są m.in. p2p_node_simulator, Node Observatory v6, wizualizacja Konstytucji v0.3.3 i demonstrator z czterema przykładowymi węzłami. To makiety lub symulacje lokalne; nie są rzeczywistą topologią sieci ani dowodem działania runtime.</div>
+   </details>
+   <details>
+    <summary><span class="date">2026-11</span><span class="event">Minimalny runtime P2P w Python/TCP</span><span class="badge ok">KOD</span></summary>
+    <div class="detail">Obecny rdzeń repozytorium P2P to Python/TCP, tożsamość Ed25519, HELLO/WELCOME/AUTH oraz opcjonalne zaufane zaproszenia. Main używa handshake V1. Aplikacyjna wiadomość nie ma jeszcze podpisu w main.</div>
+   </details>
+   <details>
+    <summary><span class="date">2026-12</span><span class="event">Minimalizacja rdzenia i rozdzielenie System Builder</span><span class="badge open">KIERUNEK</span></summary>
+    <div class="detail">P2P i System Builder pozostają osobnymi repozytoriami. Builder ma obecnie mały, deterministyczny generator JSON→pliki+manifest. Local AI i udostępnianie zasobów pozostają przyszłą koncepcją, nie częścią minimalnego rdzenia.</div>
+   </details>
+   <details>
+    <summary><span class="date">2027-01-01</span><span class="event">Audyt repozytoriów, PR-ów i źródeł</span><span class="badge open">AUDYT</span></summary>
+    <div class="detail">P2P main: 9f9712… i 17/17 kontroli CI. PR #20 z podpisanymi wiadomościami V2 pozostaje otwarty. Builder main: 9bf89d…; PR #7–#10 pozostają otwarte, a audyt PR #10 wykrył brak walidacji ścieżek potomnych manifestu i znaków sterujących Windows.</div>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section id="network" class="panel">
+ <div class="grid">
+  <div class="card span8">
+   <h2>Ilustracyjny wzrost topologii</h2>
+   <p class="muted small">Dodawaj węzły i łącz je ręcznie. Nowy węzeł nie otrzymuje automatycznych połączeń — model nie zakłada jeszcze mechanizmu discovery ani reguł zaufania.</p>
+   <div class="graph-wrap"><svg id="networkSvg" viewBox="0 0 720 360" role="img" aria-label="Ilustracyjna topologia węzłów P2P"></svg></div>
+   <div class="controls">
+    <button class="btn primary" id="addNode">Dodaj węzeł</button>
+    <button class="btn" id="connectNodes" disabled>Połącz dwa zaznaczone</button>
+    <button class="btn" id="resetNetwork">Reset: 2 węzły</button>
+   </div>
+   <p id="selectionHint" class="muted small" aria-live="polite">Kliknij węzeł, a następnie drugi węzeł, aby zaznaczyć połączenie.</p>
+  </div>
+  <div class="card span4">
+   <h2>Metryki topologii</h2>
+   <div class="metrics">
+    <div class="metric"><b id="nodeCount">2</b><span>Węzły</span></div>
+    <div class="metric"><b id="edgeCount">1</b><span>Połączenia</span></div>
+    <div class="metric"><b id="isolatedCount">0</b><span>Odizolowane</span></div>
+    <div class="metric"><b id="componentCount">1</b><span>Składowe</span></div>
+   </div>
+   <div class="notice"><b>Model lokalny.</b> Brak UDP/TCP, discovery, gossip, trust score, tokenów, zadań i automatycznego udostępniania zasobów. To wyłącznie ilustracja grafu.</div>
+   <p class="small muted">Maksymalnie 24 węzły w tej wersji demonstracyjnej. Stan nie jest zapisywany po zamknięciu strony.</p>
+  </div>
+ </div>
+</section>
+
+<section id="systems" class="panel">
+ <div class="grid">
+  <div class="card span6">
+   <h2>P2P 60-24 OneClick Evo</h2>
+   <div class="status-list">
+    <div class="status-row"><div><b>Repozytorium main</b><span class="muted small mono">9f971211bc988b7c346b04fc0947ab20df7655fc</span></div><div class="right"><span class="badge ok">17/17 CI</span></div></div>
+    <div class="status-row"><div><b>Transport</b><span class="muted small">Python / TCP</span></div><div class="right"><span class="badge">KOD</span></div></div>
+    <div class="status-row"><div><b>Tożsamość</b><span class="muted small">Ed25519 · HELLO/WELCOME/AUTH V1</span></div><div class="right"><span class="badge ok">KOD</span></div></div>
+    <div class="status-row"><div><b>Podpis wiadomości</b><span class="muted small">V2 w PR #20; nie w main</span></div><div class="right"><span class="badge open">OTWARTY PR</span></div></div>
+    <div class="status-row"><div><b>Local AI / distributed compute</b><span class="muted small">Plan przyszłości, za zgodą użytkownika</span></div><div class="right"><span class="badge warn">KONCEPCJA</span></div></div>
+   </div>
+   <p class="small"><a href="https://github.com/60-24/60-24.oneclik.evo.p2p">Otwórz repozytorium P2P</a></p>
+  </div>
+  <div class="card span6">
+   <h2>System Builder</h2>
+   <div class="status-list">
+    <div class="status-row"><div><b>Repozytorium main</b><span class="muted small mono">9bf89d8af0a579103bea9139041f296c5185f502</span></div><div class="right"><span class="badge ok">1/1 CI</span></div></div>
+    <div class="status-row"><div><b>Obecna funkcja</b><span class="muted small">JSON Intent → pliki + manifest SHA-256</span></div><div class="right"><span class="badge">KOD</span></div></div>
+    <div class="status-row"><div><b>Walidacja ścieżek</b><span class="muted small">PR #7–#10; dwa luki w PR #10</span></div><div class="right"><span class="badge warn">AUDYT</span></div></div>
+    <div class="status-row"><div><b>Agent governance</b><span class="muted small">PR #2 → #5 → #1, nie scalone</span></div><div class="right"><span class="badge open">OTWARTE</span></div></div>
+    <div class="status-row"><div><b>Demo end-to-end</b><span class="muted small">Propozycja dokumentacyjna, brak potwierdzonego wykonania</span></div><div class="right"><span class="badge warn">NIEPOTWIERDZONE</span></div></div>
+   </div>
+   <p class="small"><a href="https://github.com/60-24/60-24-system-builder">Otwórz repozytorium System Builder</a></p>
+  </div>
+  <div class="card span12">
+   <h2>Granica między projektami</h2>
+   <p><b>P2P</b> jest siecią i minimalnym runtime'em węzła. <b>System Builder</b> jest osobnym mechanizmem budowania systemów. P2P może być pierwszym dużym celem Buildera, ale nie oznacza wspólnego repozytorium, wspólnego runtime'u ani automatycznego przenoszenia kodu.</p>
+  </div>
+ </div>
+</section>
+
+<section id="sources" class="panel">
+ <div class="grid">
+  <div class="card span8">
+   <h2>Rejestr źródeł i decyzji</h2>
+   <table>
+    <thead><tr><th>Element</th><th>Status źródła</th><th>Interpretacja</th></tr></thead>
+    <tbody>
+     <tr><td>Project Constitution v0.4.0</td><td><span class="badge warn">Pełny plik brak</span></td><td>Istnieje zgłoszone Approved summary; nie rekonstruować treści z v0.3.3.</td></tr>
+     <tr><td>Constitution v0.2.5 / v0.3.3</td><td><span class="badge">Historyczne</span></td><td>Starszy tekst i wizualizacje; nie są aktualną Konstytucją.</td></tr>
+     <tr><td>Statut i Manifest</td><td><span class="badge warn">Źródła brak</span></td><td>Użytkownik potwierdza ich opracowanie; oddzielne finalne pliki nie zostały odzyskane.</td></tr>
+     <tr><td>Engineering Constitution v1.0</td><td><span class="badge ok">W main</span></td><td>Reguluje proces inżynierski, nie zastępuje Konstytucji projektu.</td></tr>
+     <tr><td>PR #20 SES-090</td><td><span class="badge open">Otwarty</span></td><td>Podpisane wiadomości V2; brak merge do main.</td></tr>
+     <tr><td>PR #10 Builder</td><td><span class="badge warn">Wymaga testów</span></td><td>Manifest namespace descendants i znaki sterujące Windows pozostają nieobjęte walidacją.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="card span4">
+   <h2>Zasady pracy</h2>
+   <div class="status-list">
+    <div class="status-row"><div><b>Minimalny rdzeń</b><span class="muted small">Moduły tylko na żądanie</span></div></div>
+    <div class="status-row"><div><b>Człowiek decyduje</b><span class="muted small">AI analizuje i proponuje</span></div></div>
+    <div class="status-row"><div><b>Dowód ponad deklarację</b><span class="muted small">SHA, test, CI, środowisko</span></div></div>
+    <div class="status-row"><div><b>Zasoby użytkownika</b><span class="muted small">Compute/storage/bandwidth tylko za zgodą</span></div></div>
+    <div class="status-row"><div><b>Bez ekonomii tokenowej</b><span class="muted small">Brak tokenów, mining, exchange i operatora płatności</span></div></div>
+   </div>
+  </div>
+  <div class="card span12">
+   <h2>Raporty audytowe</h2>
+   <ul class="small">
+    <li><a href="https://github.com/60-24/60-24.oneclik.evo.p2p/blob/docs/chatgpt-audit-ses090-2027-01-01/docs/external-audits/CHATGPT_SES090_READ_ONLY_AUDIT_2027-01-01.md">Niezależny audyt SES-090</a></li>
+    <li><a href="https://github.com/60-24/60-24.oneclik.evo.p2p/blob/docs/chatgpt-audit-ses090-2027-01-01/docs/external-audits/CHATGPT_REPOSITORY_CONTINUITY_AND_PR_TRIAGE_2027-01-01.md">Ciągłość repozytorium i PR/Issues</a></li>
+    <li><a href="https://github.com/60-24/60-24.oneclik.evo.p2p/blob/docs/chatgpt-audit-ses090-2027-01-01/docs/external-audits/CHATGPT_FOUNDATIONAL_SOURCE_RECOVERY_REGISTER_2027-01-01.md">Rejestr odzyskiwania źródeł założycielskich</a></li>
+    <li><a href="https://github.com/60-24/60-24-system-builder/blob/docs/chatgpt-builder-audit-2027-01-01/docs/audits/CHATGPT_BUILDER_BOOTSTRAP_AND_PR_REVIEW_2027-01-01.md">Audyt System Builder</a></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <b>P2P 60-24 OneClick Evo · mapa ewolucji v0.1</b><br>
+ Odbudowana 2027-01-01 na podstawie sprawdzonych repozytoriów i odzyskanych źródeł. Dokument orientacyjny, niekonstytucyjny i niekanoniczny. Symulator topologii działa wyłącznie lokalnie w przeglądarce.
+</footer>
+</div>
+<script>
+const tabs=[...document.querySelectorAll(".tabs button")];
+tabs.forEach(button=>button.addEventListener("click",()=>{
+ tabs.forEach(b=>b.setAttribute("aria-selected",String(b===button)));
+ document.querySelectorAll(".panel").forEach(panel=>panel.classList.toggle("active",panel.id===button.dataset.panel));
+}));
+let nodes=[{id:"A"},{id:"B"}],edges=[["A","B"]],selected=[];
+const svg=document.getElementById("networkSvg");
+const addButton=document.getElementById("addNode"),connectButton=document.getElementById("connectNodes");
+function positions(){
+ const n=nodes.length, out=new Map();
+ if(n===1){out.set(nodes[0].id,[360,180]);return out}
+ const radiusX=Math.min(270,95+n*6),radiusY=Math.min(125,65+n*3);
+ nodes.forEach((node,i)=>{
+  const angle=(Math.PI*2*i/n)-Math.PI/2;
+  out.set(node.id,[360+radiusX*Math.cos(angle),180+radiusY*Math.sin(angle)]);
+ });
+ return out;
+}
+function componentCount(){
+ const adj=new Map(nodes.map(n=>[n.id,[]]));
+ edges.forEach(([a,b])=>{adj.get(a)?.push(b);adj.get(b)?.push(a)});
+ let seen=new Set(),count=0;
+ for(const n of nodes){if(seen.has(n.id))continue;count++;let stack=[n.id];seen.add(n.id);while(stack.length){const v=stack.pop();for(const w of adj.get(v)||[]){if(!seen.has(w)){seen.add(w);stack.push(w)}}}}
+ return {components:count,isolated:[...adj.values()].filter(v=>v.length===0).length};
+}
+function render(){
+ svg.replaceChildren();
+ const pos=positions();
+ for(const [a,b] of edges){
+  const p1=pos.get(a),p2=pos.get(b);if(!p1||!p2)continue;
+  const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+  line.setAttribute("x1",p1[0]);line.setAttribute("y1",p1[1]);line.setAttribute("x2",p2[0]);line.setAttribute("y2",p2[1]);line.setAttribute("class","edge");svg.append(line);
+ }
+ nodes.forEach(node=>{
+  const [x,y]=pos.get(node.id),g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","node"+(selected.includes(node.id)?" selected":""));
+  g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Zaznacz węzeł "+node.id);
+  const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",24);g.append(c);
+  const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",x);t.setAttribute("y",y);t.textContent=node.id;g.append(t);
+  const toggle=()=>{if(selected.includes(node.id))selected=selected.filter(v=>v!==node.id);else{selected.push(node.id);if(selected.length>2)selected=selected.slice(-2)}render()};
+  g.addEventListener("click",toggle);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
+  svg.append(g);
+ });
+ const stats=componentCount();
+ document.getElementById("nodeCount").textContent=nodes.length;
+ document.getElementById("edgeCount").textContent=edges.length;
+ document.getElementById("isolatedCount").textContent=stats.isolated;
+ document.getElementById("componentCount").textContent=stats.components;
+ connectButton.disabled=selected.length!==2||edges.some(e=>e.includes(selected[0])&&e.includes(selected[1]));
+ addButton.disabled=nodes.length>=24;
+ document.getElementById("selectionHint").textContent=selected.length===0?"Kliknij węzeł, a następnie drugi węzeł, aby zaznaczyć połączenie.":selected.length===1?"Zaznacz drugi węzeł.":"Zaznaczono "+selected.join(" i ")+". Możesz utworzyć połączenie.";
+}
+addButton.addEventListener("click",()=>{
+ if(nodes.length>=24)return;
+ const id=String.fromCharCode(65+nodes.length);
+ nodes.push({id});selected=[];render();
+});
+connectButton.addEventListener("click",()=>{
+ if(selected.length!==2)return;
+ const [a,b]=selected;
+ if(a!==b&&!edges.some(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a)))edges.push([a,b]);
+ selected=[];render();
+});
+document.getElementById("resetNetwork").addEventListener("click",()=>{nodes=[{id:"A"},{id:"B"}];edges=[["A","B"]];selected=[];render()});
+render();
+</script>
+</body>
+</html>
